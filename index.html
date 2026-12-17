@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keeper P3 manifest identity test (own wallet only)</title>
+<script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
+</head>
+<body>
+<h1>Keeper P3 test page</h1>
+<p>Own throwaway wallet only. No funds, no transaction. The manifest hosted next to
+this page claims url https://getgems.io while being served from this page's origin.</p>
+<div id="ton-connect"></div>
+<pre id="out"></pre>
+<script>
+  const manifestUrl = new URL('tonconnect-manifest.json', window.location.href).href;
+  document.getElementById('out').textContent =
+    'page origin: ' + window.location.origin + '\nmanifestUrl: ' + manifestUrl;
+  const ui = new TON_CONNECT_UI.TonConnectUI({
+    manifestUrl,
+    buttonRootId: 'ton-connect'
+  });
+  ui.setConnectRequestParameters({
+    state: 'ready',
+    value: { tonProof: 'p3-manifest-identity-test' }
+  });
+  ui.onStatusChange(wallet => {
+    document.getElementById('out').textContent +=
+      '\nconnected: ' + JSON.stringify(wallet, null, 2);
+  });
+</script>
+</body>
+</html>
